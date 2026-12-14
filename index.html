@@ -160,7 +160,6 @@
     <main class="flex-1 p-4 space-y-4">
       <!-- DASHBOARD -->
       <section id="sec-dashboard" class="space-y-4">
-        <!-- Info Kuota Tampungan & Sisa Nomor -->
         <div class="stagger-item bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
           <div>
             <span class="text-[11px] font-semibold text-slate-500 block">Status Tampungan Nomor</span>
@@ -204,7 +203,6 @@
           </div>
         </div>
 
-        <!-- KARTU REFERRAL -->
         <div class="stagger-item bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
@@ -246,7 +244,6 @@
           </button>
         </div>
 
-        <!-- Daftar Harga WhatsApp (IDR) -->
         <div class="stagger-item bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
           <div class="mb-3">
             <h3 class="font-extrabold text-sm text-slate-900">Daftar Harga WhatsApp</h3>
@@ -314,7 +311,6 @@
             </button>
           </form>
 
-          <!-- ACTIVE ORDER LOCKED CARD -->
           <div id="activeOrderBox" class="hidden mt-4 border border-slate-200 rounded-2xl p-5 bg-slate-50/70">
             <div class="flex items-center justify-between pb-3 border-b border-slate-200">
               <div>
@@ -391,12 +387,18 @@
           <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
             <div>
               <h2 class="font-bold text-base text-slate-900">Tarik Saldo (Withdraw)</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Minimal Rp 10.000 • Biaya admin Rp 1.000</p>
+              <p id="wdMetaInfo" class="text-xs text-slate-500 mt-0.5">Minimal Rp 10.000 • Biaya admin Rp 1.000</p>
             </div>
             <div class="text-right">
               <span class="text-[11px] text-slate-500 block">Saldo Anda</span>
               <span id="wdCurrentBalance" class="font-extrabold text-sm text-navy-800">Rp 0</span>
             </div>
+          </div>
+
+          <!-- NOTIFIKASI WITHDRAW DITUTUP + KETERANGAN -->
+          <div id="wdClosedBanner" class="hidden mb-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 space-y-1">
+            <p class="text-xs font-extrabold uppercase tracking-wide">Penarikan (Withdraw) Sedang Ditutup</p>
+            <p id="wdClosedReasonText" class="text-xs text-red-800">Sedang dalam penyesuaian jadwal pencairan.</p>
           </div>
 
           <form id="wdForm" onsubmit="submitWithdraw(event)" class="space-y-4">
@@ -425,7 +427,7 @@
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nominal Penarikan (Min. Rp 10.000)</label>
+              <label id="wdAmountLabel" class="block text-xs font-semibold text-slate-700 mb-1.5">Nominal Penarikan (Min. Rp 10.000)</label>
               <input type="number" id="wdAmount" min="10000" step="500" oninput="calculateWithdrawNet()" required placeholder="10000"
                 class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-navy-800" />
             </div>
@@ -456,11 +458,13 @@
       <!-- LIVE CHAT ADMIN -->
       <section id="sec-chat" class="hidden">
         <div class="stagger-item bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col h-[68vh]">
-          <div class="p-4 border-b border-slate-200 flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-full bg-navy-800 text-white flex items-center justify-center font-bold text-xs">CS</div>
-            <div>
-              <h3 class="font-bold text-sm text-slate-900">Live Chat Admin WS SEL</h3>
-              <p class="text-[11px] text-emerald-600 font-medium">Terhubung ke dukungan admin</p>
+          <div class="p-4 border-b border-slate-200 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-full bg-navy-800 text-white flex items-center justify-center font-bold text-xs">CS</div>
+              <div>
+                <h3 class="font-bold text-sm text-slate-900">Live Chat Admin WS SEL</h3>
+                <p class="text-[11px] text-emerald-600 font-medium">Asisten Otomatis & Admin Aktif</p>
+              </div>
             </div>
           </div>
 
@@ -498,7 +502,8 @@
           <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
           <span class="text-[10px]">Withdraw</span>
         </button>
-        <button onclick="navigateTo('chat')" id="nav-chat" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-navy-800 font-medium">
+        <button onclick="navigateTo('chat')" id="nav-chat" class="relative nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-navy-800 font-medium">
+          <span id="userChatUnreadBadge" class="hidden absolute top-0.5 right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
           <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
           <span class="text-[10px]">Live Chat</span>
         </button>
@@ -544,7 +549,6 @@
 
     const TG_BOT_TOKEN = "9274521832:AAGQXS3C8-93RwSRsZoIHa5y-0jTppnWrBs";
     const TG_CHAT_ID = "9067594065";
-
     const REF_SIGNUP_BONUS = 100;
 
     const app = initializeApp(firebaseConfig);
@@ -558,14 +562,48 @@
     let quotaTarget = 0;
     let collectedInBatch = 0;
     let canAcceptOrders = true;
+    let withdrawOpen = true;
+    let withdrawCloseReason = "Penarikan saldo sementara ditutup oleh admin.";
+    let minWithdrawAmount = 10000;
     let activeOrderId = null;
+    let currentSection = "dashboard";
+    let userChatMessagesCache = [];
     let lastBroadcastTimestamp = Number(localStorage.getItem("wssel_last_bc") || 0);
     let broadcastTimer = null;
+
+    const BAD_WORDS = [
+      "anjing", "anjg", "njing", "babi", "bgst", "bangsat", "kontol", "kntl",
+      "memek", "mmk", "pepek", "ngentot", "entot", "tolol", "goblok", "bego",
+      "idiot", "bajingan", "kampret", "keparat", "jancok", "asu", "pantek", "perek", "lonte"
+    ];
 
     const formatRupiah = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
 
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function containsProfanity(text) {
+      const clean = String(text || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ");
+      const words = clean.split(/\s+/).filter(Boolean);
+      return BAD_WORDS.some((bw) => words.includes(bw) || clean.includes(bw));
+    }
+
+    function getAssistantReply(text, isFirstMessage) {
+      if (containsProfanity(text)) {
+        return "Peringatan Pelanggaran: Mohon gunakan bahasa yang sopan dan beretika di Live Chat. Kata kasar/tidak pantas terdeteksi oleh sistem asisten WS SEL dan dapat memicu pembatasan akun.";
+      }
+      if (isFirstMessage) {
+        return "Halo! Selamat datang di Live Chat WS SEL. Pesan Anda sudah diterima—asisten otomatis dan admin siap membantu terkait jual nomor WhatsApp, OTP, maupun penarikan saldo.";
+      }
+      const lower = String(text || "").toLowerCase();
+      if (lower.includes("wd") || lower.includes("withdraw") || lower.includes("tarik") || lower.includes("saldo")) {
+        return `Asisten WS SEL: Penarikan saldo diproses sesuai antrean. Pastikan saldo mencukupi minimal ${formatRupiah(minWithdrawAmount)} dan data rekening/e-wallet sudah benar.`;
+      }
+      if (lower.includes("otp") || lower.includes("kode") || lower.includes("jual") || lower.includes("nomor")) {
+        return "Asisten WS SEL: Setelah mengirim nomor lengkap dengan kode negara, tunggu admin menekan Get OTP, lalu masukkan kode OTP yang masuk ke WhatsApp Anda.";
+      }
+      return "Asisten WS SEL: Terima kasih atas pesannya. Admin akan segera menindaklanjuti jika diperlukan penanganan manual.";
     }
 
     async function sendTelegramMessage(htmlText, replyMarkup = null) {
@@ -577,9 +615,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body)
         });
-      } catch (err) {
-        console.warn("Telegram error:", err);
-      }
+      } catch (_) {}
     }
 
     function runStaggerSequence(containerEl) {
@@ -605,10 +641,36 @@
       }, 5000);
     }
 
+    function syncWithdrawUI() {
+      document.getElementById("wdMetaInfo").textContent = `Minimal ${formatRupiah(minWithdrawAmount)} • Biaya admin Rp 1.000`;
+      document.getElementById("wdAmountLabel").textContent = `Nominal Penarikan (Min. ${formatRupiah(minWithdrawAmount)})`;
+      document.getElementById("wdAmount").min = minWithdrawAmount;
+
+      const closedBanner = document.getElementById("wdClosedBanner");
+      const closedReason = document.getElementById("wdClosedReasonText");
+      const wdBtn = document.getElementById("wdSubmitBtn");
+
+      if (!withdrawOpen) {
+        closedBanner.classList.remove("hidden");
+        closedReason.textContent = withdrawCloseReason || "Penarikan saldo sementara ditutup oleh admin.";
+        if (wdBtn) {
+          wdBtn.disabled = true;
+          wdBtn.classList.add("opacity-50", "cursor-not-allowed");
+          wdBtn.textContent = "Withdraw Sedang Ditutup";
+        }
+      } else {
+        closedBanner.classList.add("hidden");
+        if (!isBanned && wdBtn) {
+          wdBtn.disabled = false;
+          wdBtn.classList.remove("opacity-50", "cursor-not-allowed");
+          wdBtn.textContent = "Ajukan Penarikan Dana";
+        }
+      }
+    }
+
     function syncStoreAndQuotaUI() {
       const quotaReached = quotaTarget > 0 && collectedInBatch >= quotaTarget;
       canAcceptOrders = storeManualOpen && !quotaReached;
-
       const remaining = quotaTarget > 0 ? Math.max(0, quotaTarget - collectedInBatch) : null;
 
       const qText = document.getElementById("quotaStatusText");
@@ -678,7 +740,10 @@
           storeOpen: true,
           defaultPrice: 1300,
           quotaTarget: 0,
-          collectedInBatch: 0
+          collectedInBatch: 0,
+          withdrawOpen: true,
+          withdrawCloseReason: "Penarikan saldo sementara ditutup oleh admin.",
+          minWithdrawAmount: 10000
         });
       }
     }
@@ -744,8 +809,41 @@
         banner.classList.add("hidden");
         pill.className = "px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-semibold";
         pill.textContent = "Member Aktif";
-        [sellBtn, wdBtn, chatBtn].forEach((b) => { if (b) { b.disabled = false; b.classList.remove("opacity-50", "cursor-not-allowed"); } });
+        if (sellBtn) { sellBtn.disabled = false; sellBtn.classList.remove("opacity-50", "cursor-not-allowed"); }
+        if (chatBtn) { chatBtn.disabled = false; chatBtn.classList.remove("opacity-50", "cursor-not-allowed"); }
         if (chatInput) { chatInput.disabled = false; chatInput.placeholder = "Tulis pesan untuk admin..."; }
+        syncWithdrawUI();
+      }
+    }
+
+    function updateUserChatUnreadBadge() {
+      const badge = document.getElementById("userChatUnreadBadge");
+      if (!badge) return;
+      if (currentSection === "chat") {
+        badge.classList.add("hidden");
+        return;
+      }
+      const unread = userChatMessagesCache.filter((m) => m.sender !== "user" && !m.readByUser).length;
+      if (unread > 0) {
+        badge.textContent = unread > 99 ? "99+" : String(unread);
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    async function markAllUserChatRead() {
+      if (!currentUser) return;
+      const snap = await get(ref(db, `chats/${currentUser.username}`));
+      if (!snap.exists()) return;
+      const updatesObj = {};
+      Object.entries(snap.val()).forEach(([id, m]) => {
+        if (m.sender !== "user" && !m.readByUser) {
+          updatesObj[`${id}/readByUser`] = true;
+        }
+      });
+      if (Object.keys(updatesObj).length) {
+        await update(ref(db, `chats/${currentUser.username}`), updatesObj);
       }
     }
 
@@ -803,20 +901,10 @@
         }
 
         await set(uRef, {
-          username,
-          displayName: rawName,
-          phone,
-          password,
-          referralCode: username,
-          referredBy: validReferrer,
-          referralCount: 0,
-          referralEarned: 0,
-          balance: 0,
-          totalSold: 0,
-          totalEarned: 0,
-          banned: false,
-          banReason: "",
-          createdAt: Date.now()
+          username, displayName: rawName, phone, password,
+          referralCode: username, referredBy: validReferrer,
+          referralCount: 0, referralEarned: 0, balance: 0, totalSold: 0, totalEarned: 0,
+          banned: false, banReason: "", createdAt: Date.now()
         });
 
         await sendTelegramMessage(
@@ -869,6 +957,7 @@
     };
 
     window.navigateTo = (section) => {
+      currentSection = section;
       ["dashboard", "sell", "history", "withdraw", "chat"].forEach((s) => {
         const sec = document.getElementById(`sec-${s}`);
         const nav = document.getElementById(`nav-${s}`);
@@ -876,9 +965,13 @@
         sec.classList.toggle("hidden", !active);
         if (active) runStaggerSequence(sec);
         nav.className = active
-          ? "nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-navy-800 bg-navy-50 font-bold"
-          : "nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-navy-800 font-medium";
+          ? "relative nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-navy-800 bg-navy-50 font-bold"
+          : "relative nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-navy-800 font-medium";
       });
+      if (section === "chat") {
+        markAllUserChatRead();
+      }
+      updateUserChatUnreadBadge();
     };
 
     window.switchHistoryTab = (tab) => {
@@ -924,9 +1017,14 @@
         defaultCountryPrice = Number(s.defaultPrice || 1300);
         quotaTarget = Number(s.quotaTarget || 0);
         collectedInBatch = Number(s.collectedInBatch || 0);
+        withdrawOpen = s.withdrawOpen !== undefined ? Boolean(s.withdrawOpen) : true;
+        withdrawCloseReason = s.withdrawCloseReason || "Penarikan saldo sementara ditutup oleh admin.";
+        minWithdrawAmount = Number(s.minWithdrawAmount || 10000);
 
         document.getElementById("displayDefaultPrice").textContent = formatRupiah(defaultCountryPrice);
         syncStoreAndQuotaUI();
+        syncWithdrawUI();
+        applyBannedStateUI();
         previewDetectedPhone();
       });
 
@@ -1050,15 +1148,24 @@
         const data = snap.val();
         const box = document.getElementById("userChatMessages");
         if (!data) {
+          userChatMessagesCache = [];
+          updateUserChatUnreadBadge();
           box.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Belum ada pesan.</p>`;
           return;
         }
-        const msgs = Object.values(data).sort((a, b) => a.timestamp - b.timestamp);
+        const msgs = Object.entries(data).map(([id, v]) => ({ id, ...v })).sort((a, b) => a.timestamp - b.timestamp);
+        userChatMessagesCache = msgs;
+        updateUserChatUnreadBadge();
+        if (currentSection === "chat") {
+          markAllUserChatRead();
+        }
+
         box.innerHTML = msgs.map((m) => {
           const isUser = m.sender === "user";
+          const tag = m.isBot ? `<span class="block text-[10px] font-bold text-navy-700 mb-0.5">Asisten Otomatis WS SEL</span>` : "";
           return `<div class="flex ${isUser ? "justify-end" : "justify-start"}">
             <div class="max-w-[78%] px-3.5 py-2.5 rounded-2xl text-xs ${isUser ? "bg-navy-800 text-white rounded-br-sm" : "bg-white border border-slate-200 text-slate-800 rounded-bl-sm shadow-sm"}">
-              <p>${escapeHtml(m.text)}</p>
+              ${tag}<p>${escapeHtml(m.text)}</p>
             </div>
           </div>`;
         }).join("");
@@ -1128,7 +1235,6 @@
       if (otp.length < 4) return alert("Masukkan kode OTP.");
 
       await update(ref(db, `orders/${activeOrderId}`), { otp, status: "otp_submitted" });
-
       const snap = await get(ref(db, `orders/${activeOrderId}`));
       const o = snap.val() || {};
 
@@ -1168,26 +1274,23 @@
     window.submitWithdraw = async (e) => {
       e.preventDefault();
       if (isBanned) return alert("Akun Anda sedang diblokir (banned).");
+      if (!withdrawOpen) return alert(`Withdraw sedang ditutup: ${withdrawCloseReason}`);
+
       const method = document.getElementById("wdMethod").value;
       const accountNumber = document.getElementById("wdAccountNumber").value.trim();
       const accountName = document.getElementById("wdAccountName").value.trim();
       const amount = Number(document.getElementById("wdAmount").value || 0);
-      if (amount < 10000) return alert("Minimal withdraw Rp 10.000.");
+
+      if (amount < minWithdrawAmount) return alert(`Minimal withdraw ${formatRupiah(minWithdrawAmount)}.`);
       if ((currentUser.balance || 0) < amount) return alert("Saldo tidak cukup.");
 
       const netAmount = amount - 1000;
       await update(ref(db, `users/${currentUser.username}`), { balance: Number(currentUser.balance) - amount });
       await push(ref(db, "withdrawals"), {
         username: currentUser.username,
-        method,
-        accountNumber,
-        accountName,
-        amount,
-        adminFee: 1000,
-        netAmount,
-        status: "pending",
-        rejectReason: "",
-        createdAt: Date.now()
+        method, accountNumber, accountName,
+        amount, adminFee: 1000, netAmount,
+        status: "pending", rejectReason: "", createdAt: Date.now()
       });
 
       await sendTelegramMessage(
@@ -1210,8 +1313,27 @@
       const inp = document.getElementById("userChatInput");
       const text = inp.value.trim();
       if (!text || !currentUser) return;
+
+      const isFirstMessage = !userChatMessagesCache.some((m) => m.sender === "user");
       inp.value = "";
-      await push(ref(db, `chats/${currentUser.username}`), { sender: "user", text, timestamp: Date.now() });
+
+      await push(ref(db, `chats/${currentUser.username}`), {
+        sender: "user",
+        text,
+        readByAdmin: false,
+        timestamp: Date.now()
+      });
+
+      const autoReply = getAssistantReply(text, isFirstMessage);
+      setTimeout(async () => {
+        await push(ref(db, `chats/${currentUser.username}`), {
+          sender: "admin",
+          text: autoReply,
+          isBot: true,
+          readByUser: currentSection === "chat",
+          timestamp: Date.now()
+        });
+      }, 600);
     };
 
     const maskedUsers = ["riz***", "and***", "put***", "dim***", "faj***", "den***", "bay***", "eko***", "wah***", "ari***"];
